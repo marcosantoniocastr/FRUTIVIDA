@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FRUTI VIDA</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Swiper -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- AOS -->
+  <link
+    href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+    rel="stylesheet"
+  />
+
+  <!-- Anime.js -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+
+  <style>
+
+    *{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:
+      linear-gradient(
+        135deg,
+        #f0fff4,
+        #fff7ed
+      );
+      overflow-x:hidden;
+    }
+
+    .glass{
+      background:rgba(255,255,255,.15);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.2);
+    }
+
+    .fruit-bg{
+      background:
+      linear-gradient(
+        135deg,
+        rgba(34,197,94,.95),
+        rgba(251,146,60,.95)
+      );
+    }
+
+    .swiper-slide{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:auto;
+    }
+
+    .floating{
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-14px);
+      }
+    }
+
+    .modal-animation{
+      animation:modalShow .4s ease;
+    }
+
+    @keyframes modalShow{
+      from{
+        opacity:0;
+        transform:scale(.85);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    input:focus{
+      outline:none;
+      border-color:#22c55e;
+      box-shadow:0 0 0 3px rgba(34,197,94,.2);
+    }
+
+    .glow-btn{
+      position:relative;
+      overflow:hidden;
+    }
+
+    .glow-btn::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-120%;
+      width:100%;
+      height:100%;
+      background:
+      linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.4),
+        transparent
+      );
+      transition:.7s;
+    }
+
+    .glow-btn:hover::before{
+      left:120%;
+    }
+
+    .social-icon{
+      transition:all .4s ease;
+    }
+
+    .social-icon:hover{
+      transform:
+      translateY(-10px)
+      scale(1.1)
+      rotate(5deg);
+
+      box-shadow:
+      0 20px 40px rgba(0,0,0,.25);
+    }
+
+    .product-card{
+      transform-style:preserve-3d;
+      transition:all .5s ease;
+    }
+
+    .product-card:hover{
+      transform:
+      rotateY(6deg)
+      rotateX(6deg)
+      translateY(-10px);
+    }
+
+    .hero-title span{
+      display:inline-block;
+    }
+
+    .blur-circle{
+      position:absolute;
+      border-radius:9999px;
+      filter:blur(90px);
+      z-index:-1;
+    }
+
+    .premium-shadow{
+      box-shadow:
+      0 10px 40px rgba(0,0,0,.12);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- MENU BUTTON -->
+
+<button
+  id="menuBtn"
+  class="fixed top-5 left-5 z-[9999]
+  bg-green-500 hover:bg-green-600
+  text-white w-16 h-16 rounded-2xl
+  shadow-2xl hover:scale-110
+  transition-all duration-300
+  flex items-center justify-center"
+>
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-8 h-8"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+  >
+    <path d="M4 6h16"/>
+    <path d="M4 12h16"/>
+    <path d="M4 18h16"/>
+  </svg>
+
+</button>
+
+<!-- OVERLAY -->
+
+<div
+  id="overlay"
+  class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden"
+></div>
+
+<!-- SIDEBAR -->
+
+<aside
+  id="sidebar"
+  class="fixed top-0 left-0 h-full w-[320px]
+  fruit-bg text-white z-50
+  shadow-[0_0_50px_rgba(0,0,0,0.35)]
+  transform -translate-x-full
+  overflow-y-auto"
+>
+
+  <!-- HEADER -->
+
+  <div class="p-8 border-b border-white/10">
+
+    <div class="flex items-center justify-between">
+
+      <div class="flex items-center gap-4">
+
+        <div
+          class="w-16 h-16 rounded-3xl
+          bg-white/20 backdrop-blur-xl
+          flex items-center justify-center
+          text-4xl floating shadow-2xl"
+        >
+          🍍
+        </div>
+
+        <div>
+
+          <h1 class="text-3xl font-extrabold">
+            FRUTI VIDA
+          </h1>
+
+          <p class="text-sm text-white/80">
+            Natural & Fresco
+          </p>
+
+        </div>
+
+      </div>
+
+      <button
+        id="closeSidebar"
+        class="hover:rotate-90 transition duration-300"
+      >
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-8 h-8"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M18 6L6 18"/>
+          <path d="M6 6l12 12"/>
+        </svg>
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- CARD -->
+
+  <div class="p-6">
+
+    <div class="glass rounded-[30px] p-6 shadow-2xl">
+
+      <div class="flex items-center gap-4">
+
+        <div
+          class="w-16 h-16 rounded-2xl
+          bg-white/20 flex items-center
+          justify-center text-3xl"
+        >
+          🍹
+        </div>
+
+        <div>
+
+          <h3 class="font-bold text-2xl">
+            Bienvenido
+          </h3>
+
+          <p class="text-white/80 text-sm">
+            Jugos tropicales premium
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mt-6">
+
+        <div class="bg-white/10 rounded-2xl p-3 text-center">
+          <h4 class="font-bold text-xl">5+</h4>
+          <p class="text-xs text-white/70">Sabores</p>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl p-3 text-center">
+          <h4 class="font-bold text-xl">100%</h4>
+          <p class="text-xs text-white/70">Natural</p>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl p-3 text-center">
+          <h4 class="font-bold text-xl">24/7</h4>
+          <p class="text-xs text-white/70">Pedidos</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- NAV -->
+
+  <div class="px-5">
+
+    <p class="text-white/60 uppercase text-xs tracking-[4px] px-4 mb-5">
+      Navegación
+    </p>
+
+    <nav class="space-y-3">
+
+      <a
+        href="#inicio"
+        class="sidebar-link flex items-center gap-4
+        bg-white/10 hover:bg-white/20
+        px-5 py-4 rounded-2xl
+        transition-all duration-300"
+      >
+
+        <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+          🏠
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-lg">Inicio</h3>
+          <p class="text-sm text-white/70">Página principal</p>
+        </div>
+
+      </a>
+
+      <a
+        href="#productos"
+        class="sidebar-link flex items-center gap-4
+        bg-white/10 hover:bg-white/20
+        px-5 py-4 rounded-2xl
+        transition-all duration-300"
+      >
+
+        <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+          🥭
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-lg">Productos</h3>
+          <p class="text-sm text-white/70">Jugos y bebidas</p>
+        </div>
+
+      </a>
+
+      <a
+        href="#ingredientes"
+        class="sidebar-link flex items-center gap-4
+        bg-white/10 hover:bg-white/20
+        px-5 py-4 rounded-2xl
+        transition-all duration-300"
+      >
+
+        <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+          🍉
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-lg">Ingredientes</h3>
+          <p class="text-sm text-white/70">Frutas frescas</p>
+        </div>
+
+      </a>
+
+      <a
+        href="#contacto"
+        class="sidebar-link flex items-center gap-4
+        bg-white/10 hover:bg-white/20
+        px-5 py-4 rounded-2xl
+        transition-all duration-300"
+      >
+
+        <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+          📞
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-lg">Contacto</h3>
+          <p class="text-sm text-white/70">Redes y soporte</p>
+        </div>
+
+      </a>
+
+    </nav>
+
+  </div>
+
+  <!-- SOCIAL -->
+
+  <div class="p-6 mt-6">
+
+    <div class="glass rounded-[30px] p-6 shadow-2xl">
+
+      <h3 class="text-xl font-bold mb-5">
+        Redes Sociales
+      </h3>
+
+      <div class="flex gap-4">
+
+        <!-- WhatsApp -->
+
+        <a
+          href="https://wa.me/50557927447"
+          target="_blank"
+          class="social-icon w-14 h-14 rounded-2xl
+          bg-green-500 flex items-center
+          justify-center shadow-xl"
+        >
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-7 h-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 21l1.65-4.95A9 9 0 1 1 21 12a9 9 0 0 1-13.95 7.65L3 21"/>
+            <path d="M9 10a.5.5 0 0 0 0 1h.01"/>
+            <path d="M15 10a.5.5 0 0 0 0 1h.01"/>
+            <path d="M9.5 14c1.5 1 3.5 1 5 0"/>
+          </svg>
+
+        </a>
+
+        <!-- Instagram -->
+
+        <a
+          href="https://instagram.com/mc.marcos.349.3"
+          target="_blank"
+          class="social-icon w-14 h-14 rounded-2xl
+          bg-gradient-to-br
+          from-pink-500 via-red-500 to-yellow-500
+          flex items-center justify-center shadow-xl"
+        >
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-7 h-7"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="4" y="4" width="16" height="16" rx="4"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M16.5 7.5v.01"/>
+          </svg>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="w-full p-6 md:p-12">
+
+  <!-- HERO -->
+
+  <section
+    id="inicio"
+    class="min-h-[90vh] flex items-center"
+  >
+
+    <div class="grid lg:grid-cols-2 gap-10 items-center w-full">
+
+      <!-- LEFT -->
+
+      <div data-aos="fade-right">
+
+        <span
+          class="bg-green-100 text-green-700
+          px-4 py-2 rounded-full
+          text-sm font-semibold"
+        >
+          100% Natural
+        </span>
+
+        <h2
+          class="hero-title text-5xl md:text-7xl
+          font-bold mt-6 leading-tight text-gray-800"
+        >
+
+          <span>Sabor</span>
+          <span>Natural</span>
+          <br>
+
+          <span class="text-orange-500">
+            que refresca
+          </span>
+
+        </h2>
+
+        <p
+          class="text-gray-600 mt-6 text-lg
+          leading-8 max-w-xl"
+        >
+          Descubre una experiencia tropical llena
+          de energía, frutas frescas y mezclas
+          deliciosas preparadas naturalmente.
+        </p>
+
+        <div class="flex gap-4 mt-8 flex-wrap">
+
+          <button
+            class="glow-btn bg-green-500
+            hover:bg-green-600 transition
+            px-7 py-4 rounded-2xl
+            text-white font-semibold shadow-lg"
+          >
+            Comprar Ahora
+          </button>
+
+          <button
+            class="glow-btn bg-white
+            hover:scale-105 transition
+            px-7 py-4 rounded-2xl
+            font-semibold shadow-lg"
+          >
+            Ver Menú
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div
+        class="relative flex justify-center"
+        data-aos="zoom-in"
+      >
+
+        <div
+          class="blur-circle w-72 h-72
+          bg-green-400 top-10 left-10 opacity-20"
+        ></div>
+
+        <div
+          class="blur-circle w-72 h-72
+          bg-orange-400 bottom-0 right-0 opacity-20"
+        ></div>
+
+        <div
+          class="absolute w-80 h-80
+          bg-orange-300 rounded-full
+          blur-3xl opacity-30"
+        ></div>
+
+        <img
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjf8Ci6VC0kc2snrLMlrA54IFjLZO9L59MiOHQFgO0i0UxR0OccHCa_K2AMdHTF5A19tfPbuWGjPqamMnqq6c5a-aJy7pnI1kB7SgO01PTOUo6Wy8VaQyhAMkDrQUpqiDc0UYTF1QXKHONgQor_ZDi0SzAhhG4oLf8yGME7xRPl-v-sjMWy8A3A6cCEOJY/s320/WhatsApp%20Image%202026-05-14%20at%2010.53.37%20PM.jpeg"
+          class="relative z-10 w-full max-w-xl
+          rounded-[40px] shadow-2xl floating premium-shadow"
+          alt="Jugos naturales"
+        />
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCTOS -->
+
+  <section id="productos" class="py-16">
+
+    <div class="mb-12" data-aos="fade-up">
+
+      <h2 class="text-5xl font-bold text-gray-800">
+        Nuestros Productos
+      </h2>
+
+      <p class="text-gray-600 mt-3 text-lg">
+        Bebidas naturales elaboradas con frutas frescas.
+      </p>
+
+    </div>
+
+    <div class="swiper mySwiper">
+
+      <div class="swiper-wrapper">
+
+        <!-- CARD -->
+
+        <div class="swiper-slide">
+
+          <div
+            class="product-card bg-white
+            rounded-[35px] overflow-hidden
+            shadow-2xl max-w-sm"
+          >
+
+            <img
+              src="data:image/jpeg;base64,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"
+              class="h-64 w-full object-cover"
+            />
+
+            <div class="p-7">
+
+              <div class="flex justify-between items-center mb-4">
+
+                <h3 class="text-2xl font-bold text-gray-800">
+                  Banano Mix
+                </h3>
+
+                <span
+                  class="bg-green-100 text-green-700
+                  px-4 py-2 rounded-xl font-semibold"
+                >
+                  C$ 85
+                </span>
+
+              </div>
+
+              <p class="text-gray-600 leading-7 mb-6">
+                Elaborado con banano natural, leche y papaya.
+              </p>
+
+              <button
+                onclick="comprarProducto('Banano Mix','85')"
+                class="glow-btn w-full bg-green-500
+                hover:bg-green-600 transition
+                text-white py-4 rounded-2xl font-semibold"
+              >
+                Comprar
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="swiper-slide">
+
+          <div
+            class="product-card bg-white
+            rounded-[35px] overflow-hidden
+            shadow-2xl max-w-sm"
+          >
+
+            <img
+              src="data:image/jpeg;base64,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"
+              class="h-64 w-full object-cover"
+            />
+
+            <div class="p-7">
+
+              <div class="flex justify-between items-center mb-4">
+
+                <h3 class="text-2xl font-bold text-gray-800">
+                  Melón Fresh
+                </h3>
+
+                <span
+                  class="bg-orange-100 text-orange-600
+                  px-4 py-2 rounded-xl font-semibold"
+                >
+                  C$ 90
+                </span>
+
+              </div>
+
+              <p class="text-gray-600 leading-7 mb-6">
+                Refrescante mezcla de melón dulce y mango.
+              </p>
+
+              <button
+                onclick="comprarProducto('Melón Fresh','90')"
+                class="glow-btn w-full bg-orange-500
+                hover:bg-orange-600 transition
+                text-white py-4 rounded-2xl font-semibold"
+              >
+                Comprar
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div class="swiper-slide">
+
+          <div
+            class="product-card bg-white
+            rounded-[35px] overflow-hidden
+            shadow-2xl max-w-sm"
+          >
+
+            <img
+              src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUSEhMVFRUWFxcVFRgWFRUVFRcVFhUWFxUXFxUYHSggGB0lGxUVITEhJSktLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy0lHyUtLS0tLS8tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAQMAwwMBEQACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABAUBAwYCB//EAEEQAAIBAgIGBgYJAwMFAQAAAAABAgMRBCEFEjFBUWEGcYGRwfATIiNiobEHFDJCUnKy0eGCkvEzosIkNEOT0hb/xAAbAQEAAwEBAQEAAAAAAAAAAAAAAQMEAgUGB//EADURAAIBAgQDBgQFBAMAAAAAAAABAgMRBBIhMQUiQRMyUWFxsTOBkaEjYsHR8CRC4fEGFBX/2gAMAwEAAhEDEQA/APuIIAJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABABIAAAAAAAAAAAAAAAAAAAIOldK0sPHXqzUeC2ylyS3lNavCkryYImgtIVcT7Zx9HS2U47ZT96T3Lgl3lWHqzrc+0enmTpYuTWQAAAAAAAAAAACACQAAAAAAAAAAAAAAAAACl6RdIIYaNsnUexcOcjFisWqSstyG7HzXDOppDFR1m5JSWs92byiuHHqR5Cz1Ja6tnC1Z9ho0lGKjFWSSS6kfRQioxUUWHs6AAAAAAAAAAACBABIAAAAAAAAAAMNkN2BEekYXaj6zW232V1yeRkeNpXcY6vy2+pb2MrXegw+kISdr2+RNHFwqabCdGUSYayooulGn1hoWjZ1JL1VwX4mYMZi+yWWPef2IbsfJNK6RlUk3Jtybd77W2eLFOTuylu53H0c6O1bS22Tk/zSy+T+B6GCjmq5vAtgrI+gHsnQAAAAAAAAAAABhAgyCQAAAAeKlRRV5NJc8jmU4xV5OxKTeiIWJ0tCKyes+5d7MNbiNKC5dWXQw85PXQ52vjasp3U3dPJJ2St8DxJV8RUqZlLXw/mh6EadOMbNaHQ6J0g6kUpq0801zXyPoMJXdWneas+p51amoS02IOmcfdunF5L7VuP7I8ziOKc5dlB6Lc04ejZZ38iBiMRq+ola3m/wAzHOfZrs4dC2Mc3MyPiLxSksk964mVwcGqniXRaknEtdHaZUY2m28sr7W9yPdw+OhGHM/qYKtCV7pHB6flVrVZSa28cstm/sPLrVHKTlLqZOynJ6IrMNoirra7irR3pp5t5dVufE6hUi9jiVGcdWj6h0Ro2g299vE9nAxsmzqOx0B6BIAAAAAAAAAAAAQIAJAAAOZ0hpqv9d+q0owt6KNS7bTzk087PhwKpud7RLoRhkzSGOjWnlNwyyyqSvd/0LgeVi6cqrtKW3n1+hpoyhDVe3+SDWaWV7NbXe7b7bZWMUqdOOmZL9y9XepI0Z6OMtZQqTdtyi0r7X9o24Snh4Szq7ZRWdSSs2kiViMTf14UpK11e0U9fZs1rbLl9eosrnTVrJ6+ZXCn/bKRVxk73cJvNfgex3/Fx+Z49Fwv3rs2y2PUac5OUnTltbX2evP1jQ8JVk3KxW6kIpK5tpYeWWvCWre9nq2v1axMMJU0U9jl1Y9GbMS0r2jJ2fCLs+xsmeFi27Xb9jmM31aRU4mhrbIvNZXa2drM3Z5eV2/U7lFT1TNOFpVaMk1qSvuT1k172qnYq7Nwaaaf3OezXV/Yn6V0xXw2GeIpQpRgk3qXlK7W9+qrLqZ72EzdnmjsUZKebLqdlg6rnThJqzlGMmuDaTseiZmbgQAAAAAAAAAAAgQASAAAcnpSlKGko17Xj9XUHnnf0k38vmebjOI0sLNKd7s1UqTqU3bxJE6qlNS5PK9s9sTyliqU6me/R/XoXZXGNjXh8DT+1Vbm392N8n2MijTwsVmrSzPwR1OtUekFZGynGkpKUYVYW3Xsn1pXyLI4nCQmpQUo/P8A2cPtXG0mmb6uJjq6tntk3k9sr8ubJxHE6MqTgk9b/c4jRlmuVnpI3Pm3FG7Wxtozjdy1XFvelm+to3YbGTpu9/kU1Kd1YlUqsE9a0nK21pv5nsQ4lh+9Z3+pndGe3Qx9YjxmuFv8HH/foPq0ddlJeBD1I5u7u806j8Ip+Bhc6KvPNd+Mv8XNF5bW08jXTspKT7o7M9vXtKViaSmpt6+R208tkQekcHWw86EfVUlte7LYl1m2hxhUU4ZW1fQr7DNLM3qd3ho2jFcEl3I+qR5bNpJAAAAAAAAAAAMIEGQSAAAUGn17SH5X8/5PlP8AkK/Gp+j9zfg3yM2/V4pbiJYWCiR2juanG2wxyjbY7uZRxcWPM2cSdiUQ2+RicncvselVOlIjKbqVZLMvpztqVyjcxiMVllYunWTjohGl4mpLWzZmdpblm2w1UgkkRdkHGu9kt7scx5pxXmi6Csjt0fo6PCMgAAAAAAAAAAAwgQZBIAABR9Ift0n+ZfpPmePx56T9f0N2D7svkb9VJK3m/wDk7lFRgrfy5Xe7I02eZVZeka3MzNnaRpnWKKk9DtRI8qpkzO5blPLqJh1GTlsSIQUtjs/gzRSlGfLsyptx3Cwst5cqMuo7WJ7VkjleZzuyNWq8CmUl0LYxIjd5wXGUV3yRbhletBea9zt6Qk/Jndn6MeCAAAAAAAAAAAAAQASAAAUvSJZ0n7z8P2PnuPrlpP8AMbcH/d6HtO0b8vBHLsqebyOd5WIlSR5NR31NCRokzNbUtRFqyM0y2JGnMrUSxI8KqTlR1Y306xw4nEo3JMcS+J3GtPxKXTR5nNslts6SRqkLEmnDu9akvfh+pG7Aq+Jp+qJqaUpPyZ3iPvzwQAAAAAAAAAAAAgAAAAAU/SRerB8J+DPB4+vwYP8AMjZg+8/QRtqR6rFFoulG630Dupsh1jzKqtojRAiVJGWRciHVqGeRckRZ1CLXLEjxrE5TuxthM42OWiRTkctFbJUDuGpUzziY2Vy2UNLkRd2RNF54mkvev3JvwN3C1fFQ9f0O8RpQkd8fcnggAAAAAAAAAAABAgAkAAAqeki9kuU18meLx1Xwt/NGrB/E+R4pP1Vn5Rjg06aVzuS5iFiNp5lVc2hohsQKrMjsaEQqzKmi2JGkyUWowmSzo2RZXJHDJFORzYraJVKoQnYraNk801xNMWmrFezuRtCQ/wCsguDl+iR6PCI/1cfn7HWKf9O/l7ndn2h4YAAAAAAAAAAABhAgyCQAACt6Qr2L5OPzt4nkcbV8HL5e5pwnxUR6Mr00YKdpUEyyStNkLEnmVrpmmBX1TI9y9EOstpW9y2JHkSXI8oA2ROGcs2KRxYix7hVBy0b41kdxdmVuJK0DG+KT4Rk/hbxPZ4Ir4v5Mz4t2ofNHYn2J5AAAAAAAAAAAAAQIAJAAAK/Tq9hP+n9SPN4vG+Dn/Opfhvioh4Z+zXndc8mi70EXz75Dr7WeZU3ZpgQqvn4md+JciJWiUyLYkZojMd3M6pGYXBNiTw5HSRKRhTFg0evSEZTmxb9FM8Q+VOX6oo9vgK/Hb/K/dGHH/CXqdmfXHkAAAAAAAAAAAABAAAAAAh6YXsZ9V+7Mw8TV8JU9GXYd/ix9StwT9kvO5HhYaX9MjVUX4hFro86orl8SLUKJFqItSJSyxGnUKzq5iogSiNORakWI0ymdHVhGQBiUs11k2uQdB0Lzr1Hwhbvkv2Pe4DH8Sb8jzeI9yPqdmfTnkgAAAAAAAAAAAGEAZAAAAIuk1ejU/JL5My45Xw1RflfsWUfiR9SowP8Aprs7z5vCJPDJ+htq/ENVYxVVd2LYkWSM7LTTUiUzTR0maJFR2Ra0juKLIoiTkXIsSNLkdWOj1Fkxhd2OZPQ8ylmiyUFHYhO6Om6Cr2lZ+7Bd7l+x7nAVrP5fqebxLux+Z2R9EeUAAAAAAAAAAAAECACQAADTjFenNe7L5MpxCvSkvJ+x1B2kij0ZL2fniz5Xh8rYbX+bnoV1znisZqu5ZHYjy4ecihJbHTNFdnFS1jqJAqzK8itoXIh1pFuRWsiyO5FnIuUEWK5qcyctrnW4dTwOrHKQhLO/nZcOKIex1nQPZXlzgu7X/c97g0UoSfmeVxF6xR10ZpLNntNnmiNeLyUot9aIzx8QbDoAAAAAAAAABAgAkAAA81FdNcmczV4tErc53Rf2bdZ8dw34bj6no1+9cxWOKq1O4mib89ewyyLERcQyiZZEq60yImiMSFXmWxLUiBOZekWpHhzOrCx4lUJUSLHqnWtmycr6HErJE3RvSWrQhOFGKTnK+vJXaSVso7O/uPTwtadCm4x3fU8LG1VUmrLYiVcdOs71ajk/ek/k8l1I4n2lR8zbMV2e6FOK4Pq2srdOxGZltgtLVqX2KklyvePc8i6nXq0+6ycx0+iulsZNRrpRezXX2b+9+HzsPSocRT0qaeYt4HTp32Hpp3IMkgAAAABAgAkAAAMhg5nRjtdcP3R8Zw/Rzj5v3PTr9GZr7TmtudQ2I02ZZFqRDxbyKZlsNypq7wjREg4iWRdFFqINSRfFFiNTmWR0dw1dWKpY2UaihO1nslsSb2Ln/B6MqNOcM8TL2kouzL2OGjqptN773ceeVmTToxa2OHBVFzMrq+JhTeam/wCpv4N+J26HgyiXDVLWEvqTsHpnDzydRJ8J3j8Xk+xkZJLoYqmArw6X9C2jhINJ2XWt/O6IVmY5Ra3R5ng2tjfz895OVHBoqJ7Gu7NddtpDppk2Om6G6d1X6CrJar/023sf4b8HuNuDrOD7OW3Qnc7k9U5AAAAAQIAJAAAABzOjnac1zl8H/B8bgrxxFVecvc9Or3Iv0M13mcV9zqGxFmzJItRAxbKJl0CprvM7iaYlfXZfEtiiHVkXJHYw1HXfL5vgWwj1ZVUnl0W5c0NC05tSqRUtVWjG3qq/Lf2myimzLa71Liro6MtuRsirHMajjsil0loOk73+ZZa5ppzlJnN4zozF3s7MjKzZFsqVhcThnelOUV7r9V9cdj7URJJ7omdGnVVpxLHCdLK8cqtOM+avTl1tWafYkVOkns7HnVuEUn3Xb7lhS6VUpZOM49aTXenf4HDo1OjMX/mSi97m6eMhPODs3xvZ+eJ0oTtzIoq4GS1jqfQOg/SD00XQqZVaa37ZQ2X522dqPQwdfNyS3RhkjrDccAAAGEAZAAAADAOXw0rV6i9+XzZ8hTeTG1F5s9OavSi/I9YnaV4jvM6hsQ5swvcuRBxbKpblsCoxLO4GqBXV2aIFyIjV3Zby+MbuxLdlctdHU8+S8tmmy2MklfV7sv6NSyNtGOhy46mivjbdxeWwo3KvFYq/AXNdOCTKyvj/AOCc2hpjRI6xGtfz8CLnbp2MSmrbny89o0ZW1bci1qFN/dSfLLtBU4p7mmjRcXlmvO07TM86dnc63o7Xbq03H/Xp50m3b0kbetRm+LjfVfZwtMY3kpLdffyPNxmGjbOlp18vP9z6ph6qnFSV7NXzVmuTW58j0k7q54bVnY2kkAAwgQZBIAAAAOXWWKn+Z/FfyfJS5eIzX82PT3oI9Yp5sqxPedyaexAqswSNCIOLZU9y2BUYhlkEaoldWkaYItRrw6zb4K3fv7rmqkt2cz6ItsPO3VYsW5zkN08RkbKctAlZldicQ1azLjRCxVY3FXTvt3EGmkkmVs8Q+vbuv8V3kM1I9qtlf581vXnaV31GhrnifKyW/iWxKZojvGfwWqJmckbcPjbMlo4zF7hMRdJxyas1bamthzezIcVJWex9i0Fj/T0IVN7VpcpLJ/v2np055opnyOIpdlUcCwOykABAgAkAAAAHLY3LFvm4/GCPkcXpxJ+dvY9Onrh/54mcXtKsStTqnsV9RmKReiDi5FTLoFLiJF0Ua4kCtI0RLD1gtj6/D+TVT7pxLvEv0lmdFiWhpqVi2nI5asQsdU4fyaou51TZR4ytdPufUdo2QdiNTrZNXy+BzKJdnVzZKrly2LlsOEmc5iLVqXy59xoirFVR3PEPP+Du5naNqJOSw0ditWSvmiuSCZ9Z+jrFXjOnfLKcfgn/AMe414V6NHh8WhzKR2prPIAABABIAAAAOX0urYpP8j8PA+T4ny8Qi/HL+x6VDWg/mMdtOMVpI7pbFbUZ5sjQisxdaN9W61uG/uOezk+a2hfCLauVWKTW1NdhdDU0RaK2vI0RRae8BU2rtNENrENa3JFSZLLEQatYRZEkaa1RNF6mVrQosYtvbf4GqnI1RZAlPnmXWOsx7jVOXE4zGda/m3wJSscOZtgt24XITPcsvORKYaFOWZLOGfTPoxxF5xXXHs1W/Atwz5jzOKK8Ez6ibzwQAYQIMgkAAAAHK9JXavF+6n3NnyXHeXFQl5L7M9PB602jOPlmyMU7s6pbFVUkedI0pHM0qyjjqkZ7Kii4t8dVLwaNsoZ8GpR6bm/K5YdOPQ6enFHjM8/U1V9G0p/aguteq+9Hcas47M6jUlHZlZPo0lnCcv6kmu9WNUMc0+aJfHEvqiqx2jq8LtwbXGPrL4Zm2GIpVNma6denLqc9iK5pjEvkjQq7LMpU0aa8rlkNDpMr6tNraaYyTOrqxreR2cPQ2qXIixXc3U5eeo4Z0mbW7oInMIxDkctn0f6LaL9L1Xf+1r5sswks1Wx5fE5fhn1U9Q8IABAgAkAAAAHI9MqmrVpN7HFrtT/k+a4/ScnGS8D1OHq8ZI0yra0Ivl8sjz3PNBPyLYxs2iurSMsi+KOZ6SUneFaO2OT77xfffvPQ4fUWtN9TfhZWvF9ToNEY9VYKS27H1nm4zDulUt06GTEUnTlYsVIyGc9a1wDLRzYEetgaM1q1KcHt2xW1vPPaXRr1Iu6bOlOSd0yh0h0Loyu6UpU3wfrx+OfxNlPic499X+xfHFS6nPY7otiKeyCqLjDN/wBrz7jfSx9KfW3qXRrxZT1KW55NZWeWfNPea1MszmmrRV/PMujM6zkZ0uBZmOWrm+mns/nj+5DaCuj2ocPPUcuQZJw1DMqnM4lKx9g+jnRrhSlVatrerHqWbffZdjNvDoPK5vqeFj6uaSj4HZHpmAAAEAEgAAAA436SHq06U+E33arfgZ8RCM0sxqwsmm7FHo3EynXnh016rlZvelvy85nmVOGxnJqLsa3WtFNolYrBVU7at+qS8bGGrwmvHu2ZbDFUnvoVuLwFVxadGo01bKEpfFJmeODxNKWbI/c1QxFLdSRQaPxMsLVcZppbJJpp23OzNmJodtT1Vmb5KNeGjOyo11JJp3T2HzUoOLszzJQadmbbnJwNYWBi5AMxqEWB7UiHEEXG4CjWXtacZbr7JLqks0W069Sl3WSm1sc3pDoOpZ0azjwjNay6tZZpd56dHillapH6Fka1tzk8dgq2Hlq1oW4SWcZc4y2ePI9anUp1Y3gzTGSktGYo0tbkTKViczROo4R9ZnlVRzOTOl6M6AlXqqP3VnJ2yS4nWHoyryy9DDiK+SNz6/h6KhFQirKKSS5I+kjFRSitkeI227s2HRAACBABIAAAAON+k/8A7aP5m1/ayiu7JGrCK8mcJ0Xx7liqc282tV9epq59dr9pwnqaaseRn0KcrsuMdi2wUsjtFcii6b9G/rUNemvbQXq7teO3UfPh/Jnr0c6utzdw/GdhO0u6/sfP9C6WdKXoqt0r2zy1XvTvsPnsbgu0WeO59BVpqos0f9nVwqHz8otbnnuNj3rEHNjDkQDy5ixJhVTrKLGyNUixFjLqCwsa66hUi4TipRe5+cjuE5U5Zo6CzWxR1+jcU70nflLbbk9/b3m+ONctJFsajW5v0PoGrWnqxi0llKTvqx634HpYag6/c28TNWrqGsj6bojRcMPBQht+9J7ZP9uCPoaFCNKOWJ49So6krsnlxwAAAECACQAYuAYcgQcf9JlCU8KnFN6k9Z23Kzz77GfErkua8HK1Q+baKw9bWjOkoOSd1eVvAz0ebY31nFKzO3wePxSV6lCkpL7svrMH2S9G4vvNiTMDUejN1PpRWjl9Satwq3X6SbnPZp9TP/6+X3sPNdr/APkZh2Xmcz0qVPF+0hSlCrvd7qa95W28/Koq01LVbnoYPFSo8su77FJo3TlTDy9HWTced9aPVfajxMXgI1NY6SPXlGFVZonXYXFRqRUoSUk96Pn6tGUHaSMkoOLszbrFeU5sY1ibA8s6AuAZ1iLAxrE2B7UzlqxB1fRS6pyk9kpZdSVr99+4+t4FSlCg5Pq9DysdJOaS6IvVI9sxHq4BkEgAwgQZBIAMNAg8OIBpq0bqzAOZx3Q6nJuVNulJ7dW2r2xeTK3Sje60LlXmtG7lbW6O4yP2akZrrnTl/taSJUWup12ye6IrwuOh/wCOu+rGVGu7MmzGeDPEp4lbaWIXVep8XEizJzRNLrV/w4r/ANaX/AajNEiaRwtSskp4WtO17OU3Bq/9JzKmpboupYjsneLKKHR7G0ZOdCMob9VyjK64Pc+5GKvglNWav7npU+J0p8s1+3+CZhulGq9TE05UprfZ27tq+J4Fbhkovkfy6mrs4zV4O5c4fH06ivCcZLk7nnyozg7SRw6Ul0NvpUV2ZzlZnXBFj1rEEWF0BZlho3RE6zTs4097eTa4R/c9XAcKqV5KU1aPuZ6+JjSVlqzscPh9VJJWSySPr4RUYqMVojxJScndkmMTog2JEg9EEgAIEAEgAAAAxYAxqggxqAGPRoA8uigDDw6ANVTB32O3YAQK+h5y2VGuwAqcf0OlVVp1IyXCUb/MhxT3R3CpODvF2KKt9F2d4zUXxi5IplhqcjbDidePW5iH0f4uP2cRde9aXgZZ8MoyL1xafWKJdHoXi99an/a/BlD4LSfUPiv5PuS4dCav3sRHsi/Fkx4LQW92Vy4nP+2KRYYPoeoO7quTXJGulgMPSd4x1MtTF1Z6Nl9Rwer9+T6zYZiQoAHqwJMgAAABAgAkAAAAAAAAAAAAAgAAAAAAAkAAAAAAAAAAAAAGECDIJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/9k="
+              class="h-64 w-full object-cover"
+            />
+
+            <div class="p-7">
+
+              <div class="flex justify-between items-center mb-4">
+
+                <h3 class="text-2xl font-bold text-gray-800">
+                  Mango Energy
+                </h3>
+
+                <span
+                  class="bg-yellow-100 text-yellow-700
+                  px-4 py-2 rounded-xl font-semibold"
+                >
+                  C$ 110
+                </span>
+
+              </div>
+
+              <p class="text-gray-600 leading-7 mb-6">
+                Mango natural con hielo y sabor tropical intenso.
+              </p>
+
+              <button
+                onclick="comprarProducto('Mango Energy','110')"
+                class="glow-btn w-full bg-yellow-500
+                hover:bg-yellow-600 transition
+                text-white py-4 rounded-2xl font-semibold"
+              >
+                Comprar
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="swiper-pagination mt-8"></div>
+
+    </div>
+
+  </section>
+
+  <!-- INGREDIENTES -->
+
+  <section id="ingredientes" class="py-20">
+
+    <div class="text-center mb-14" data-aos="fade-up">
+
+      <h2 class="text-5xl font-bold text-gray-800">
+        Ingredientes Naturales
+      </h2>
+
+      <p class="text-gray-600 mt-4 text-lg">
+        Frutas seleccionadas cuidadosamente.
+      </p>
+
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- BANANO -->
+
+      <div class="glass rounded-3xl p-7 shadow-xl">
+
+        <div class="text-5xl mb-4">🍌</div>
+
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Banano
+        </h3>
+
+        <p class="text-gray-600 leading-7">
+          Rico en vitamina B6, vitamina C y potasio.
+          Ayuda a dar energía y fortalecer los músculos.
+        </p>
+
+      </div>
+
+      <!-- MELÓN -->
+
+      <div class="glass rounded-3xl p-7 shadow-xl">
+
+        <div class="text-5xl mb-4">🍈</div>
+
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Melón
+        </h3>
+
+        <p class="text-gray-600 leading-7">
+          Contiene vitaminas A y C.
+          Ayuda a hidratar el cuerpo y fortalecer defensas.
+        </p>
+
+      </div>
+
+      <!-- MANGO -->
+
+      <div class="glass rounded-3xl p-7 shadow-xl">
+
+        <div class="text-5xl mb-4">🥭</div>
+
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Mango
+        </h3>
+
+        <p class="text-gray-600 leading-7">
+          Fuente de vitaminas A, C y E.
+          Ayuda a mejorar la digestión y aportar antioxidantes.
+        </p>
+
+      </div>
+
+      <!-- SANDÍA -->
+
+      <div class="glass rounded-3xl p-7 shadow-xl">
+
+        <div class="text-5xl mb-4">🍉</div>
+
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Sandía
+        </h3>
+
+        <p class="text-gray-600 leading-7">
+          Rica en vitamina C y antioxidantes.
+          Ayuda a refrescar e hidratar naturalmente.
+        </p>
+
+      </div>
+
+      <!-- PAPAYA -->
+
+      <div class="glass rounded-3xl p-7 shadow-xl">
+
+        <div class="text-5xl mb-4">🍑</div>
+
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Papaya
+        </h3>
+
+        <p class="text-gray-600 leading-7">
+          Contiene vitaminas A y C.
+          Ayuda a mejorar la digestión y cuidar el organismo.
+        </p>
+
+      </div>
+
+      <!-- CARD FINAL -->
+
+      <div
+        class="fruit-bg rounded-3xl p-7
+        text-white shadow-xl flex flex-col
+        justify-center"
+      >
+
+        <h3 class="text-3xl font-bold mb-4">
+          100% Natural 🌿
+        </h3>
+
+        <p class="leading-8 text-white/90">
+          Bebidas preparadas con frutas frescas,
+          vitaminas naturales y mucho sabor tropical.
+        </p>
+
+    </div>
+    
+
+
+  </section>
+
+  <!-- CONTACTO -->
+
+  <section id="contacto" class="py-20">
+
+    <div
+      class="fruit-bg rounded-[40px]
+      p-12 text-white relative
+      overflow-hidden shadow-2xl"
+    >
+
+      <div
+        class="absolute -top-10 -right-10
+        w-52 h-52 bg-white/10 rounded-full"
+      ></div>
+
+      <div class="relative z-10">
+
+        <h2 class="text-5xl font-bold mb-6">
+          Contáctanos
+        </h2>
+
+        <p class="text-lg max-w-2xl leading-8 text-white/90 mb-8">
+          Vive una experiencia refrescante con FRUTI VIDA.
+        </p>
+
+        <div class="flex flex-wrap gap-4 items-center">
+
+          <!-- WhatsApp -->
+
+          <a
+            href="https://wa.me/50557927447"
+            target="_blank"
+            class="glow-btn social-icon
+            bg-white text-green-600
+            px-8 py-4 rounded-2xl
+            font-bold inline-flex items-center gap-2"
+          >
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 21l1.65-4.95A9 9 0 1 1 21 12a9 9 0 0 1-13.95 7.65L3 21"/>
+            </svg>
+
+            WhatsApp
+
+          </a>
+
+          <!-- Instagram -->
+
+          <a
+            href="https://instagram.com/mc.marcos.349.3"
+            target="_blank"
+            class="glow-btn social-icon
+            bg-pink-500 text-white
+            px-8 py-4 rounded-2xl
+            font-bold inline-flex items-center gap-2"
+          >
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="4" y="4" width="16" height="16" rx="4"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M16.5 7.5v.01"/>
+            </svg>
+
+            Instagram
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- MODAL -->
+
+<div
+  id="paymentModal"
+  class="fixed inset-0 bg-black/70 hidden
+  z-[999999] flex items-center justify-center p-4"
+>
+
+  <div
+    class="bg-white rounded-[35px]
+    max-w-xl w-full p-8 relative
+    shadow-2xl modal-animation"
+  >
+
+    <button
+      onclick="cerrarModal()"
+      class="absolute top-5 right-5"
+    >
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="w-7 h-7"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M18 6L6 18"/>
+        <path d="M6 6l12 12"/>
+      </svg>
+
+    </button>
+
+    <div class="text-center mb-8">
+
+      <div
+        class="w-20 h-20 mx-auto rounded-full
+        bg-green-100 flex items-center
+        justify-center text-4xl mb-4"
+      >
+        🍹
+      </div>
+
+      <h2 class="text-4xl font-bold text-gray-800">
+        Finalizar Compra
+      </h2>
+
+      <p class="text-gray-600 mt-3">
+        Completa tus datos de pago
+      </p>
+
+    </div>
+
+    <div class="bg-green-50 rounded-2xl p-5 mb-6">
+
+      <div class="flex justify-between items-center">
+
+        <div>
+
+          <p class="text-gray-500 text-sm">
+            Producto
+          </p>
+
+          <h3
+            id="productoNombre"
+            class="text-2xl font-bold text-gray-800"
+          ></h3>
+
+        </div>
+
+        <div>
+
+          <p class="text-gray-500 text-sm">
+            Precio
+          </p>
+
+          <h3
+            id="productoPrecio"
+            class="text-2xl font-bold text-green-600"
+          ></h3>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="space-y-4">
+
+      <input
+        type="text"
+        placeholder="Nombre Completo"
+        class="w-full border border-gray-300 rounded-2xl p-4"
+      />
+
+      <input
+        type="email"
+        placeholder="Correo Electrónico"
+        class="w-full border border-gray-300 rounded-2xl p-4"
+      />
+
+      <input
+        type="text"
+        placeholder="Número de Tarjeta"
+        class="w-full border border-gray-300 rounded-2xl p-4"
+      />
+
+      <div class="grid grid-cols-2 gap-4">
+
+        <input
+          type="text"
+          placeholder="MM/AA"
+          class="border border-gray-300 rounded-2xl p-4"
+        />
+
+        <input
+          type="text"
+          placeholder="CVV"
+          class="border border-gray-300 rounded-2xl p-4"
+        />
+
+      </div>
+
+      <button
+        onclick="procesarPago()"
+        class="glow-btn w-full bg-green-500
+        hover:bg-green-600 text-white
+        py-4 rounded-2xl font-bold text-lg transition"
+      >
+        Pagar Ahora
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- SCRIPTS -->
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+  // SIDEBAR
+
+  const sidebar = document.getElementById('sidebar');
+  const menuBtn = document.getElementById('menuBtn');
+  const overlay = document.getElementById('overlay');
+  const closeSidebar = document.getElementById('closeSidebar');
+
+  function openSidebar(){
+
+    overlay.classList.remove('hidden');
+
+    anime({
+      targets:'#sidebar',
+      translateX:['-100%','0%'],
+      duration:700,
+      easing:'easeOutExpo'
+    });
+
+    anime({
+      targets:'#overlay',
+      opacity:[0,1],
+      duration:400,
+      easing:'linear'
+    });
+
+  }
+
+  function closeSidebarFunc(){
+
+    anime({
+      targets:'#sidebar',
+      translateX:['0%','-100%'],
+      duration:500,
+      easing:'easeInExpo'
+    });
+
+    anime({
+      targets:'#overlay',
+      opacity:[1,0],
+      duration:300,
+      easing:'linear',
+      complete:()=>{
+
+        overlay.classList.add('hidden');
+
+      }
+    });
+
+  }
+
+  menuBtn.addEventListener('click', openSidebar);
+
+  closeSidebar.addEventListener('click', closeSidebarFunc);
+
+  overlay.addEventListener('click', closeSidebarFunc);
+
+  // SWIPER
+
+  const swiper = new Swiper('.mySwiper', {
+
+    slidesPerView:1,
+    spaceBetween:30,
+    loop:true,
+
+    autoplay:{
+      delay:3000,
+      disableOnInteraction:false,
+    },
+
+    pagination:{
+      el:'.swiper-pagination',
+      clickable:true,
+    },
+
+    breakpoints:{
+
+      768:{
+        slidesPerView:2,
+      },
+
+      1200:{
+        slidesPerView:3,
+      },
+
+    }
+
+  });
+
+  // AOS
+
+  AOS.init({
+    duration:1200,
+    once:true,
+  });
+
+  // MODAL
+
+  const paymentModal =
+  document.getElementById('paymentModal');
+
+  const productoNombre =
+  document.getElementById('productoNombre');
+
+  const productoPrecio =
+  document.getElementById('productoPrecio');
+
+  function comprarProducto(nombre,precio){
+
+    productoNombre.innerText = nombre;
+    productoPrecio.innerText = `C$ ${precio}`;
+
+    paymentModal.classList.remove('hidden');
+
+    anime({
+      targets:'#paymentModal .modal-animation',
+      scale:[.7,1],
+      opacity:[0,1],
+      duration:500,
+      easing:'easeOutExpo'
+    });
+
+  }
+
+  function cerrarModal(){
+
+    paymentModal.classList.add('hidden');
+
+  }
+
+  function procesarPago(){
+
+    anime({
+      targets:'#paymentModal button',
+      scale:[1,.9,1],
+      duration:400,
+      easing:'easeInOutQuad'
+    });
+
+    setTimeout(()=>{
+
+      alert('✅ Pago procesado exitosamente');
+
+      cerrarModal();
+
+    },400);
+
+  }
+
+  // HERO TITLE
+
+  anime({
+    targets:'.hero-title span',
+    translateY:[120,0],
+    opacity:[0,1],
+    duration:1800,
+    delay:anime.stagger(120),
+    easing:'easeOutExpo'
+  });
+
+  // PRODUCT CARDS
+
+  anime({
+    targets:'.product-card',
+    translateY:[80,0],
+    opacity:[0,1],
+    delay:anime.stagger(200),
+    duration:1200,
+    easing:'easeOutExpo'
+  });
+
+  // INGREDIENTS FLOATING
+
+  anime({
+    targets:'#ingredientes .glass',
+    translateY:[
+      {value:-10,duration:2000},
+      {value:0,duration:2000}
+    ],
+    direction:'alternate',
+    loop:true,
+    delay:anime.stagger(200),
+    easing:'easeInOutSine'
+  });
+
+  // SOCIAL PULSE
+
+  anime({
+    targets:'.social-icon',
+    scale:[
+      {value:1},
+      {value:1.08},
+      {value:1}
+    ],
+    duration:2200,
+    loop:true,
+    delay:anime.stagger(300),
+    easing:'easeInOutQuad'
+  });
+
+  // BUTTON GLOW
+
+  anime({
+    targets:'.glow-btn',
+    boxShadow:[
+      '0 0 0 rgba(34,197,94,0)',
+      '0 0 25px rgba(34,197,94,.45)',
+      '0 0 0 rgba(34,197,94,0)'
+    ],
+    duration:2500,
+    loop:true,
+    easing:'easeInOutSine'
+  });
+
+</script>
+
+</body>
+</html>
